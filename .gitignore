@@ -9,7 +9,13 @@
 /.idea/assetWizardSettings.xml
 .DS_Store
 /build
+/app/build/
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# File Kotlin dan keamanan lokal
+.kotlin/
+*.jks
+*.keystore
