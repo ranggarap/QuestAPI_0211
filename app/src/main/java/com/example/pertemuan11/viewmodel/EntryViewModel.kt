@@ -9,34 +9,34 @@ import com.example.pertemuan11.modeldata.DataSiswa
 import com.example.pertemuan11.repositori.RepositoryDataSiswa
 import retrofit2.Response
 
-class EntryViewModel(private val repositoryDataSiswa:
-                     RepositoryDataSiswa): ViewModel() {
+class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
-        private  set
+        private set
 
     /* Fungsi untuk memvalidasi input */
-    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa
-        .detailSiswa ): Boolean {
+    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
         return with(uiState) {
-            nama.isNotBlank() && alamat.isNotBlank() && telpon
-                .isNotBlank()
+            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
         }
     }
 
     fun updateUiState(detailSiswa: DetailSiswa) {
         uiStateSiswa =
-            UIStateSiswa(detailSiswa = detailSiswa, isEntryValid =
-                validasiInput(detailSiswa))
+            UIStateSiswa(
+                detailSiswa = detailSiswa,
+                isEntryValid = validasiInput(detailSiswa)
+            )
     }
 
-    /* Fungsi untuk menyimpan data yang di entry */
+    /* Fungsi untuk menyimpan data yang di-entry */
     suspend fun addSiswa() {
         if (validasiInput()) {
-            val sip:Response<Void> =repositoryDataSiswa.postDataSiswa(
-                uiStateSiswa.detailSiswa.toDataSiswa())
-            if (sip.isSuccessful){
+            val sip: Response<Void> = repositoryDataSiswa.postDataSiswa(
+                uiStateSiswa.detailSiswa.toDataSiswa()
+            )
+            if (sip.isSuccessful) {
                 println("Sukses Tambah Data : ${sip.message()}")
-            }else{
+            } else {
                 println("Gagal tambah data : ${sip.errorBody()}")
             }
         }
@@ -54,6 +54,7 @@ data class DetailSiswa(
     val alamat: String = "",
     val telpon: String = "",
 )
+
 fun DetailSiswa.toDataSiswa(): DataSiswa = DataSiswa(
     id = id,
     nama = nama,
@@ -61,11 +62,11 @@ fun DetailSiswa.toDataSiswa(): DataSiswa = DataSiswa(
     telpon = telpon
 )
 
-fun DataSiswa.toUiStateSiswa(isEntryValid: Boolean = false):
-        UIStateSiswa = UIStateSiswa(
-    detailSiswa = this.toDetailSiswa(),
-    isEntryValid = isEntryValid
-)
+fun DataSiswa.toUiStateSiswa(isEntryValid: Boolean = false): UIStateSiswa =
+    UIStateSiswa(
+        detailSiswa = this.toDetailSiswa(),
+        isEntryValid = isEntryValid
+    )
 
 fun DataSiswa.toDetailSiswa(): DetailSiswa = DetailSiswa(
     id = id,
